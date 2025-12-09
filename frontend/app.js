@@ -1,4 +1,5 @@
-const API_URL = 'http://localhost:5000/api';
+// Allow overriding API URL at deploy time via a global; fallback to localhost
+const API_URL = (typeof window !== 'undefined' && window.API_URL) ? window.API_URL : 'http://localhost:5000/api';
 let currentUser = null;
 let allBooks = [];
 let userBorrowRecords = [];
